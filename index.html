@@ -319,6 +319,32 @@
 		.bullets li::marker { color: var(--muted); }
 		.project p strong { font-family: var(--display); font-weight: 600; }
 
+		/* Expandable roles */
+		.role summary {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 1rem;
+			cursor: pointer;
+			list-style: none;
+			border-radius: 10px;
+		}
+		.role summary::-webkit-details-marker { display: none; }
+		.role-head p { margin-top: .3rem; }
+		.role .chev {
+			flex: none;
+			width: 1.9rem; height: 1.9rem;
+			padding: .4rem;
+			border-radius: 50%;
+			background: var(--tint);
+			color: var(--ink);
+			margin-top: .1rem;
+			transition: transform .25s ease, background-color .2s, color .2s;
+		}
+		.role summary:hover .chev { background: var(--ink); color: var(--paper); }
+		.role[open] .chev { transform: rotate(180deg); }
+		.role summary:hover h3 { color: var(--link); }
+
 		/* Projects */
 		.work-grid {
 			display: grid;
@@ -614,65 +640,85 @@
 					<li class="project" style="--dot:var(--c-late-majority)">
 						<div class="p-meta"><span class="kind">07/2025 to present</span><span class="sub">Lagos, Nigeria</span></div>
 						<div>
-							<h3>Customer Insights Analyst</h3>
-							<p><strong>Tin Can Island Container Terminal</strong></p>
+							<details class="role">
+							<summary>
+								<span class="role-head"><h3>Customer Insights Analyst</h3><p><strong>Tin Can Island Container Terminal</strong></p></span>
+								<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+							</summary>
 							<ul class="bullets">
 								<li>Partnered with cross-functional teams to design, test, and launch the organization's enterprise CRM system, overseeing post-launch issue resolution for internal staff and external clients while scoping 6 to 7 enhancement projects for the upcoming year.</li>
 								<li>Managed 110 key accounts within a high-volume maritime container terminal environment, driving client retention and satisfaction through proactive relationship management and timely query resolution.</li>
 								<li>Served as Departmental Lean Ambassador, coordinating with the Process Excellence team to deploy continuous improvement frameworks and actively supporting 4 Lean Six Sigma Green Belt projects to full completion.</li>
 								<li>Owned and administered departmental operational governance tools, including Daily Management Systems (DMS), Project Hopper, and Problem Solving Process (PSP) trackers, to eliminate bottlenecks and sustain process gains.</li>
 							</ul>
+						</details>
 						</div>
 					</li>
 
 					<li class="project" style="--dot:var(--c-early-adopters)">
 						<div class="p-meta"><span class="kind">06/2024 to 07/2025</span><span class="sub">Lagos, Nigeria</span></div>
 						<div>
-							<h3>Customer Insights Officer</h3>
-							<p><strong>Workforce Group</strong></p>
+							<details class="role">
+							<summary>
+								<span class="role-head"><h3>Customer Insights Officer</h3><p><strong>Workforce Group</strong></p></span>
+								<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+							</summary>
 							<ul class="bullets">
 								<li>Spearheaded process improvement initiatives and built custom business solutions and automated data processing tools, reducing manual reporting turnaround time and improving operational accuracy.</li>
 								<li>Initiated tenure as Departmental Lean Ambassador on-site at TICT, partnering with the Process Excellence team to introduce continuous improvement practices ahead of transitioning to a direct role.</li>
 								<li>Analyzed multi-channel customer datasets using SQL, Python, R, Power BI, and Tableau to uncover behavioral trends, service bottlenecks, and retention drivers.</li>
 							</ul>
+						</details>
 						</div>
 					</li>
 
 					<li class="project" style="--dot:var(--c-early-adopters)">
 						<div class="p-meta"><span class="kind">04/2023 to 05/2024</span><span class="sub">Lagos, Nigeria</span></div>
 						<div>
-							<h3>Analyst, Customer Insights</h3>
-							<p><strong>New Globe Education Services Limited</strong></p>
+							<details class="role">
+							<summary>
+								<span class="role-head"><h3>Analyst, Customer Insights</h3><p><strong>New Globe Education Services Limited</strong></p></span>
+								<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+							</summary>
 							<ul class="bullets">
 								<li>Directed the end-to-end design, execution, and analysis of 4+ targeted customer satisfaction surveys per term using SQL, Excel, and Google Sheets.</li>
 								<li>Built interactive Power BI dashboards and technical reports that gave leadership real-time visibility into stakeholder feedback and program impact.</li>
 								<li>Supervised and trained project based teams of field enumerators, enforcing strict quality controls to ensure precise data collection.</li>
 							</ul>
+						</details>
 						</div>
 					</li>
 
 					<li class="project" style="--dot:var(--c-early-adopters)">
 						<div class="p-meta"><span class="kind">09/2022 to 02/2023</span><span class="sub">Atlanta, GA (remote)</span></div>
 						<div>
-							<h3>Product Analyst</h3>
-							<p><strong>Concierge LLC</strong></p>
+							<details class="role">
+							<summary>
+								<span class="role-head"><h3>Product Analyst</h3><p><strong>Concierge LLC</strong></p></span>
+								<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+							</summary>
 							<ul class="bullets">
 								<li>Conducted quantitative product performance research using IBM SPSS, identifying 15 high-performing products that directly increased revenue and profit margins.</li>
 								<li>Managed targeted social media advertising campaigns that generated 10,000+ views and optimized e-commerce store layouts via CMS platforms to improve user experience.</li>
 							</ul>
+						</details>
 						</div>
 					</li>
 
 					<li class="project" style="--dot:var(--c-early-adopters)">
 						<div class="p-meta"><span class="kind">09/2019 to 02/2022</span><span class="sub">Ogun, Nigeria</span></div>
 						<div>
-							<h3>Consultant</h3>
-							<p><strong>Beracha Agro Farm</strong></p>
+							<details class="role">
+							<summary>
+								<span class="role-head"><h3>Consultant</h3><p><strong>Beracha Agro Farm</strong></p></span>
+								<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+							</summary>
 							<ul class="bullets">
 								<li>Performed root cause analysis on operational deviations and implemented corrective action plans to improve farm efficiency.</li>
 								<li>Optimized daily workforce schedules and shift rotations to maximize labor utilization and meet daily staffing targets.</li>
 								<li>Compiled daily efficiency reports, providing management with data-backed recommendations on resource allocation.</li>
 							</ul>
+						</details>
 						</div>
 					</li>
 
