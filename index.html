@@ -4,428 +4,597 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
 	<head>
-		<title>Michael's Corner</title>
+		<title>Michael's Corner | Data Analyst & Researcher</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="icon" type="image/x-icon" href="/images/fav.ico">
+		<link rel="icon" type="image/x-icon" href="images/fav.ico" />
+
+		<style>
+			:root {
+				--accent-primary: #38bdf8;
+				--accent-secondary: #34d399;
+				--card-bg: rgba(255, 255, 255, 0.05);
+				--card-border: rgba(255, 255, 255, 0.14);
+				--card-hover-border: rgba(56, 189, 248, 0.65);
+			}
+
+			/* Enhanced Header & Avatar */
+			#header .logo {
+				border-color: var(--accent-primary);
+				box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+			}
+
+			#header .logo .icon {
+				color: var(--accent-primary);
+			}
+
+			.hero-avatar {
+				width: 175px;
+				height: 175px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 3px solid var(--accent-primary);
+				box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+				margin: 0.75rem auto 1.25rem auto;
+				display: block;
+				transition: transform 0.35s ease, box-shadow 0.35s ease;
+			}
+
+			.hero-avatar:hover {
+				transform: scale(1.04);
+				box-shadow: 0 0 38px rgba(52, 211, 153, 0.5);
+			}
+
+			.hero-role {
+				display: inline-block;
+				font-size: 0.8rem;
+				letter-spacing: 0.22rem;
+				text-transform: uppercase;
+				color: var(--accent-secondary);
+				font-weight: 600;
+				margin-bottom: 0.5rem;
+			}
+
+			.hero-tagline {
+				max-width: 36rem;
+				margin: 0 auto;
+				font-size: 0.95rem;
+				line-height: 1.7;
+				color: rgba(255, 255, 255, 0.88);
+			}
+
+			/* Modal Glassmorphism Upgrade */
+			#main article {
+				background-color: rgba(18, 22, 31, 0.92);
+				backdrop-filter: blur(12px);
+				-webkit-backdrop-filter: blur(12px);
+				border: 1px solid var(--card-border);
+				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+			}
+
+			/* About Section Styling */
+			.about-split {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 1.5rem;
+				margin-bottom: 1.75rem;
+			}
+
+			.about-photo {
+				width: 210px;
+				height: 210px;
+				border-radius: 16px;
+				object-fit: cover;
+				border: 1px solid var(--card-border);
+				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+			}
+
+			.stats-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 0.85rem;
+				margin: 1.5rem 0;
+			}
+
+			.stat-box {
+				background: var(--card-bg);
+				border: 1px solid var(--card-border);
+				border-radius: 10px;
+				padding: 1rem 0.5rem;
+				text-align: center;
+			}
+
+			.stat-number {
+				display: block;
+				font-size: 1.35rem;
+				font-weight: 700;
+				color: var(--accent-primary);
+				letter-spacing: 0.05rem;
+			}
+
+			.stat-label {
+				font-size: 0.7rem;
+				text-transform: uppercase;
+				letter-spacing: 0.1rem;
+				color: rgba(255, 255, 255, 0.75);
+			}
+
+			.skills-wrap {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin-top: 0.75rem;
+			}
+
+			.skill-pill {
+				background: rgba(56, 189, 248, 0.12);
+				border: 1px solid rgba(56, 189, 248, 0.35);
+				color: #e0f2fe;
+				padding: 0.35rem 0.8rem;
+				border-radius: 999px;
+				font-size: 0.75rem;
+				letter-spacing: 0.08rem;
+				text-transform: uppercase;
+				font-weight: 600;
+			}
+
+			/* Project Filter Bar */
+			.filter-bar {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin-bottom: 1.5rem;
+			}
+
+			.filter-btn {
+				background: var(--card-bg) !important;
+				border: 1px solid var(--card-border) !important;
+				color: #ffffff !important;
+				height: 2.25rem !important;
+				line-height: 2.25rem !important;
+				padding: 0 1rem !important;
+				font-size: 0.7rem !important;
+				border-radius: 6px;
+				cursor: pointer;
+				transition: all 0.25s ease;
+			}
+
+			.filter-btn:hover,
+			.filter-btn.active {
+				background: rgba(56, 189, 248, 0.22) !important;
+				border-color: var(--accent-primary) !important;
+				color: var(--accent-primary) !important;
+			}
+
+			/* Project Cards Grid */
+			.projects-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1.25rem;
+				margin-top: 1rem;
+			}
+
+			.project-card {
+				background: var(--card-bg);
+				border: 1px solid var(--card-border);
+				border-radius: 12px;
+				padding: 1.35rem;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+			}
+
+			.project-card:hover {
+				transform: translateY(-4px);
+				border-color: var(--card-hover-border);
+				box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+			}
+
+			.project-card.hidden {
+				display: none;
+			}
+
+			.project-badge {
+				display: inline-block;
+				font-size: 0.65rem;
+				text-transform: uppercase;
+				letter-spacing: 0.12rem;
+				color: var(--accent-secondary);
+				margin-bottom: 0.45rem;
+				font-weight: 700;
+			}
+
+			.project-card h3 {
+				font-size: 0.95rem;
+				line-height: 1.45;
+				margin-bottom: 0.65rem;
+				text-transform: none;
+				letter-spacing: 0.03rem;
+			}
+
+			.project-card p {
+				font-size: 0.85rem;
+				line-height: 1.6;
+				color: rgba(255, 255, 255, 0.8);
+				margin-bottom: 1rem;
+			}
+
+			.project-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.35rem;
+				margin-bottom: 1rem;
+			}
+
+			.project-tags span {
+				font-size: 0.65rem;
+				background: rgba(255, 255, 255, 0.08);
+				padding: 0.2rem 0.55rem;
+				border-radius: 4px;
+				color: rgba(255, 255, 255, 0.85);
+			}
+
+			.project-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4rem;
+				font-size: 0.75rem;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.1rem;
+				color: var(--accent-primary);
+				border-bottom: none !important;
+			}
+
+			.project-link:hover {
+				color: var(--accent-secondary);
+			}
+
+			/* Contact Box */
+			.contact-card {
+				background: var(--card-bg);
+				border: 1px solid var(--card-border);
+				border-radius: 12px;
+				padding: 1.5rem;
+				margin-bottom: 1.5rem;
+				text-align: center;
+			}
+
+			.email-display {
+				font-size: 1rem;
+				font-weight: 600;
+				color: var(--accent-primary);
+				margin-bottom: 1rem;
+				word-break: break-all;
+			}
+
+			@media screen and (max-width: 736px) {
+				.projects-grid {
+					grid-template-columns: 1fr;
+				}
+				.stats-grid {
+					grid-template-columns: 1fr;
+				}
+				.hero-avatar {
+					width: 145px;
+					height: 145px;
+				}
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 
 		<!-- Wrapper -->
-			<div id="wrapper">
+		<div id="wrapper">
 
-				<!-- Header -->
-					<header id="header">
-						<div class="logo">
-							<span class="icon fa-gem"></span>
-						</div>
-						<div class="content">
-							<div class="inner">
-								<h1>Welcome to  Michael's Corner</h1>
-								<style>
-									img {
-									  border-radius: 50%;
-									}
-									</style>
-								<img src="images/Profile_pic_ai.jpeg" alt="mic" style="width:300px;height:300px;">
-								
-								<h3><p>Integrity, Professionalism, Adaptability, coupled with Efficiency. Feel free to <a href="#work">explore.</a></p></h3>
-							</div>
-						</div>
-						<nav>
-							<ul>
-								<li><a href="#intro">About</a></li>
-								<li><a href="#work">Projects</a></li>
-								<li><a href="assets/Gabriel-Michael-O.pdf">Resume</a></li>
-								<li><a href="#contact">Contact</a></li>
-								<!--<li><a href="#elements">Elements</a></li>-->
-							</ul>
-						</nav>
-					</header>
+			<!-- Header -->
+			<header id="header">
+				<div class="logo">
+					<span class="icon solid fa-chart-line"></span>
+				</div>
+				<div class="content">
+					<div class="inner">
+						<span class="hero-role">Data Analyst &bull; Researcher &bull; BI Developer</span>
+						<h1>Michael's Corner</h1>
+						<img src="images/Profile_pic_ai.jpeg" alt="Portrait of Gabriel Michael O." class="hero-avatar" />
+						<p class="hero-tagline">
+							Integrity, Professionalism, and Adaptability coupled with Efficiency.<br />
+							Transforming complex datasets into clear, actionable insights. Feel free to <a href="#work">explore my work</a>.
+						</p>
+					</div>
+				</div>
+				<nav>
+					<ul>
+						<li><a href="#intro">About</a></li>
+						<li><a href="#work">Projects</a></li>
+						<li><a href="assets/Gabriel-Michael-O.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</nav>
+			</header>
 
-				<!-- Main -->
-					<div id="main">
+			<!-- Main -->
+			<div id="main">
 
-						<!-- Intro -->
-							<article id="intro">
-								<h2 class="major">Intro</h2>
-								<style>
-									img {
-									  border-radius: 50%;  
-									}
-									.center {
-										display: block;
-										margin-left: auto;
-										margin-right: auto;
-										width: 50%;
-									}
-
-									</style>
-									<img src="images/Michael-removebg-preview.jpg" style="width:500px;height:300px;" class="center"/>
-								<p>A skilled data professional with over 4 years of experience in research design, data analysis, and data visualization. Equipped with a Higher National Diploma in Agricultural Extension and Management and extensive training in data analytics tools like SQL, Python, R, Tableau, Power BI, and statistical software like SPSS and Stata.</p>
-
-<p>Adept at conducting targeted surveys, analyzing data to uncover insights, and generating comprehensive reports to drive data-driven decision-making. With demonstrated ability to develop interactive dashboards and data visualizations for effective communication of complex information.</p>
-							</article>
-
-						<!-- Work -->
-							<article id="work">
-								<h2 class="major">Projects</h2>
-								<span class="image main"><img src="images/projects.jpg" alt="Projects" class="center" style="width:500px;height:200px;" /></span>
-								<p>All projects are original and available for re-use under the creative commons licence. Some of the prominent ones are:
-									
-									<p>1.<a href="https://docs.google.com/document/d/e/2PACX-1vTyJDTsSR_8jRXanAEqErAeGaOhZlmFo6igpHctBPGgPr1XXOpzGJbP7Gl-fNr-UMYnbiIPD4caHWL_/pub">
-										Analysis of Education Funding and Government Expenditure Trends in Nigeria: A Concerning Decline.:</a> 
-										This is an article using data gathered from World Bank to investigate the Nigerian government funding 
-										in Education for a period of 10 years, spanning 2010-2022.</p>
-								
-									<p>2.<a href="https://github.com/maranatha443/FBI-Gun-Data">FBI Gun Data Analysis:</a> This is a project with a 
-										dataset containing details about background checks carried out in the United States of America(USA) by 
-										the Federal Bureau of Intelligence(FBI) within a specified time period. It is one of three Udacity 
-										Nanodegree related projects.</p> 
-								
-									<p>3.<a href="https://github.com/maranatha443/Farmer-Adoption-Prediction-and-Clustering">Farmers' Technology Adoption
-										Analysis:</a>This is a personal project with objectives of:
-											a. Investigating the factors influencing adoption of innovation among farmers(hopefully generalizable). This
-										will be achieved through Exploratory Data Analysis
-										
-											b. Predicting Farmers' likelihood to adopt innovation. A model will be trained with the available data to
-										achieve this.
-										
-											c. Assign individual farmers to various adoption clusters(Innovators....Laggards).
-										Clustering will come into play, here.</p>
-									
-									<p>4. <a href="https://github.com/maranatha443/IBM-Employee-Attrition">IBM Employee Attrition Analysis:</a>
-										This a Beginner Project.The essence of this work is to investigate with the limited data given,
-										the rate of employee retention at IBM and see if:
-											i.) there are any insights to be derived
-											ii.) it is possible to make predictions and generalisations within set limits.<p/>
-										
-									<p>5. <a href="https://github.com/maranatha443/Prosper-Loan-Data">Prosper Loan Data Analysis:</a>
-										Analysis of loans issued by Prosper was carried out as a part of the Udacity Data Analyst track.</p>
-									
-									<p>6. <a href="https://github.com/maranatha443/WeRateDogs">Analysis of WeRateDogs data:</a>
-										This project focused more on data wrangling as a part of the Udacity data Analyst track.It involved the wrangling, 
-										analyzing, and visualizing of datasets associated with the tweet archive of Twitter user @dog_rates, also known as 
-										WeRateDogs. From the documentation given, WeRateDogs is a Twitter account that rates people's dogs with a humorous comment 
-										about the dog.</p>
-								
-									<p>7. <a href="https://github.com/maranatha443/Predicting-Stock-Prices">Predicting Stock Prices:</a>
-										This is to demonstrate time series knowledge via prediction of stock prices from historical data, and is another beginner
-										project inspired by <a href="https://www.dataquest.io/">Data quest.</a></p>
-									
-									<p>8. <a href="https://www.semanticscholar.org/paper/Effect-of-Food-Price-Volatility-on-Household-Food-Okeke-Agulu-Ojeifo/e102dd3568a96475191c45cadafb41508690cb03">
-										Effect of Food Price Volatility on Household Food Security in Jos- North Local Government Area of Plateau State, Nigeria.</a>
-										This study investigated the effect of Food price volatility on food security status of households in JosNorth Local Government Area of Plateau State, Nigeria.</p>
-										
-								
-								</p>
-								</article>
-
-						<!-- Resume 
-							<article id="about">
-								<h2 class="major">About</h2>
-								<span class="image main"><img src="images/pic03.jpg" alt="" /></span>
-								<p>Lorem ipsum dolor sit amet, consectetur et adipiscing elit. Praesent eleifend dignissim arcu, at eleifend sapien imperdiet ac. Aliquam erat volutpat. Praesent urna nisi, fringila lorem et vehicula lacinia quam. Integer sollicitudin mauris nec lorem luctus ultrices. Aliquam libero et malesuada fames ac ante ipsum primis in faucibus. Cras viverra ligula sit amet ex mollis mattis lorem ipsum dolor sit amet.</p>
-							</article> -->
-
-						<!-- Contact -->
-							<article id="contact">
-								<h2 class="major">Contact</h2>
-								<p> Send me a mail at maranatha443@gmail.com or link up with me via the media below:
-								<!--
-								<form method="post" action="mailto:maranatha443@gmail.com">
-									<div class="fields">
-										<div class="field half">
-											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
-										</div>
-										<div class="field half">
-											<label for="email">Email</label>
-											<input type="text" name="email" id="email" />
-										</div>
-										<div class="field">
-											<label for="message">Message</label>
-											<textarea name="message" id="message" rows="4"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Reset" /></li>
-									</ul>
-								</form>
-								-->
-								<ul class="icons">
-									<li><a href="https://twitter.com/maranathaJesu" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-									<!-- <li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-									<li><a href="https://www.linkedin.com/in/gabriel-michael-o/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/maranatha443" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</article>
-
-						<!-- Elements -->
-							<article id="elements">
-								<h2 class="major">Elements</h2>
-
-								<section>
-									<h3 class="major">Text</h3>
-									<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-									This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-									This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-									<hr />
-									<h2>Heading Level 2</h2>
-									<h3>Heading Level 3</h3>
-									<h4>Heading Level 4</h4>
-									<h5>Heading Level 5</h5>
-									<h6>Heading Level 6</h6>
-									<hr />
-									<h4>Blockquote</h4>
-									<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-									<h4>Preformatted</h4>
-									<pre><code>i = 0;
-
-while (!deck.isInOrder()) {
-    print 'Iteration ' + i;
-    deck.shuffle();
-    i++;
-}
-
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-								</section>
-
-								<section>
-									<h3 class="major">Lists</h3>
-
-									<h4>Unordered</h4>
-									<ul>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
-
-									<h4>Alternate</h4>
-									<ul class="alt">
-										<li>Dolor pulvinar etiam.</li>
-										<li>Sagittis adipiscing.</li>
-										<li>Felis enim feugiat.</li>
-									</ul>
-
-									<h4>Ordered</h4>
-									<ol>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis viverra.</li>
-										<li>Felis enim feugiat.</li>
-										<li>Dolor pulvinar etiam.</li>
-										<li>Etiam vel felis lorem.</li>
-										<li>Felis enim et feugiat.</li>
-									</ol>
-									<h4>Icons</h4>
-									<ul class="icons">
-										<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-										<!-- <li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li> -->
-										<li><a href="#" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-										<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-									</ul>
-
-									<h4>Actions</h4>
-									<ul class="actions">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions stacked">
-										<li><a href="#" class="button primary">Default</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-								</section>
-
-								<section>
-									<h3 class="major">Table</h3>
-									<h4>Default</h4>
-									<div class="table-wrapper">
-										<table>
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
-
-									<h4>Alternate</h4>
-									<div class="table-wrapper">
-										<table class="alt">
-											<thead>
-												<tr>
-													<th>Name</th>
-													<th>Description</th>
-													<th>Price</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-													<td>Item One</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Two</td>
-													<td>Vis ac commodo adipiscing arcu aliquet.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Three</td>
-													<td> Morbi faucibus arcu accumsan lorem.</td>
-													<td>29.99</td>
-												</tr>
-												<tr>
-													<td>Item Four</td>
-													<td>Vitae integer tempus condimentum.</td>
-													<td>19.99</td>
-												</tr>
-												<tr>
-													<td>Item Five</td>
-													<td>Ante turpis integer aliquet porttitor.</td>
-													<td>29.99</td>
-												</tr>
-											</tbody>
-											<tfoot>
-												<tr>
-													<td colspan="2"></td>
-													<td>100.00</td>
-												</tr>
-											</tfoot>
-										</table>
-									</div>
-								</section>
-
-								<section>
-									<h3 class="major">Buttons</h3>
-									<ul class="actions">
-										<li><a href="#" class="button primary">Primary</a></li>
-										<li><a href="#" class="button">Default</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button">Default</a></li>
-										<li><a href="#" class="button small">Small</a></li>
-									</ul>
-									<ul class="actions">
-										<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-										<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-									</ul>
-									<ul class="actions">
-										<li><span class="button primary disabled">Disabled</span></li>
-										<li><span class="button disabled">Disabled</span></li>
-									</ul>
-								</section>
-
-								<section>
-									<h3 class="major">Form</h3>
-									<form method="post" action="#">
-										<div class="fields">
-											<div class="field half">
-												<label for="demo-name">Name</label>
-												<input type="text" name="demo-name" id="demo-name" value="" placeholder="Jane Doe" />
-											</div>
-											<div class="field half">
-												<label for="demo-email">Email</label>
-												<input type="email" name="demo-email" id="demo-email" value="" placeholder="jane@untitled.tld" />
-											</div>
-											<div class="field">
-												<label for="demo-category">Category</label>
-												<select name="demo-category" id="demo-category">
-													<option value="">-</option>
-													<option value="1">Manufacturing</option>
-													<option value="1">Shipping</option>
-													<option value="1">Administration</option>
-													<option value="1">Human Resources</option>
-												</select>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-												<label for="demo-priority-low">Low</label>
-											</div>
-											<div class="field half">
-												<input type="radio" id="demo-priority-high" name="demo-priority">
-												<label for="demo-priority-high">High</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-copy" name="demo-copy">
-												<label for="demo-copy">Email me a copy</label>
-											</div>
-											<div class="field half">
-												<input type="checkbox" id="demo-human" name="demo-human" checked>
-												<label for="demo-human">Not a robot</label>
-											</div>
-											<div class="field">
-												<label for="demo-message">Message</label>
-												<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-											</div>
-										</div>
-										<ul class="actions">
-											<li><input type="submit" value="Send Message" class="primary" /></li>
-											<li><input type="reset" value="Reset" /></li>
-										</ul>
-									</form>
-								</section>
-
-							</article>
-
+				<!-- Intro / About -->
+				<article id="intro">
+					<h2 class="major">About Me</h2>
+					<div class="about-split">
+						<img src="images/Michael-removebg-preview.jpg" alt="Gabriel Michael O." class="about-photo" />
 					</div>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<p class="copyright">&copy; Design: <a href="maranatha443.github.io"</a>Maranatha Concepts.</p>
-					</footer>
+					<div class="stats-grid">
+						<div class="stat-box">
+							<span class="stat-number">4+ Yrs</span>
+							<span class="stat-label">Data & Research</span>
+						</div>
+						<div class="stat-box">
+							<span class="stat-number">8+</span>
+							<span class="stat-label">Featured Studies</span>
+						</div>
+						<div class="stat-box">
+							<span class="stat-number">7+ Tools</span>
+							<span class="stat-label">Analytics Stack</span>
+						</div>
+					</div>
+
+					<p>A skilled data professional with over 4 years of experience in research design, data analysis, and data visualization. Equipped with a Higher National Diploma in Agricultural Extension and Management and extensive training in modern data analytics workflows.</p>
+					<p>Adept at conducting targeted surveys, analyzing messy data to uncover insights, and generating comprehensive reports to drive evidence-based decisions, with demonstrated ability to build interactive dashboards that communicate complex findings clearly.</p>
+
+					<h3>Core Technical Toolkit</h3>
+					<div class="skills-wrap">
+						<span class="skill-pill">Python</span>
+						<span class="skill-pill">SQL</span>
+						<span class="skill-pill">R</span>
+						<span class="skill-pill">Power BI</span>
+						<span class="skill-pill">Tableau</span>
+						<span class="skill-pill">SPSS</span>
+						<span class="skill-pill">Stata</span>
+						<span class="skill-pill">Excel</span>
+						<span class="skill-pill">Machine Learning</span>
+					</div>
+				</article>
+
+				<!-- Work / Projects -->
+				<article id="work">
+					<h2 class="major">Projects</h2>
+					<span class="image main"><img src="images/projects.jpg" alt="Data analytics projects banner" /></span>
+					<p>All projects are original and available for re-use under the Creative Commons license. Filter by category below:</p>
+
+					<div class="filter-bar" role="group" aria-label="Filter projects">
+						<button type="button" class="filter-btn active" data-filter="all">All (8)</button>
+						<button type="button" class="filter-btn" data-filter="ml">Machine Learning</button>
+						<button type="button" class="filter-btn" data-filter="eda">Data Analysis</button>
+						<button type="button" class="filter-btn" data-filter="research">Academic & Policy</button>
+					</div>
+
+					<div class="projects-grid">
+
+						<div class="project-card" data-category="research eda">
+							<div>
+								<span class="project-badge">Policy & Economics</span>
+								<h3>Education Funding & Government Expenditure Trends in Nigeria</h3>
+								<p>Analyzes 10 years of World Bank data (2010–2022) to investigate Nigerian federal education budget allocations and spending decline.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>World Bank Data</span>
+									<span>Regression</span>
+									<span>Policy</span>
+								</div>
+								<a href="https://docs.google.com/document/d/e/2PACX-1vTyJDTsSR_8jRXanAEqErAeGaOhZlmFo6igpHctBPGgPr1XXOpzGJbP7Gl-fNr-UMYnbiIPD4caHWL_/pub" target="_blank" rel="noopener noreferrer" class="project-link">
+									Read Article <span class="icon solid fa-arrow-right"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="project-card" data-category="eda">
+							<div>
+								<span class="project-badge">Udacity Nanodegree</span>
+								<h3>FBI Gun Data Analysis</h3>
+								<p>Explores state-by-state distributions and multi-year trends in U.S. firearm background checks using the FBI NICS dataset.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>Python</span>
+									<span>Pandas</span>
+									<span>Matplotlib</span>
+								</div>
+								<a href="https://github.com/maranatha443/FBI-Gun-Data" target="_blank" rel="noopener noreferrer" class="project-link">
+									View Repository <span class="icon brands fa-github"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="project-card" data-category="ml research">
+							<div>
+								<span class="project-badge">Predictive Modeling</span>
+								<h3>Farmers' Technology Adoption Analysis</h3>
+								<p>Investigates innovation drivers among farmers in Plateau State, trains adoption prediction models, and segments adopters into clusters.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>Python</span>
+									<span>Clustering</span>
+									<span>Classification</span>
+								</div>
+								<a href="https://github.com/maranatha443/Farmer-Adoption-Prediction-and-Clustering" target="_blank" rel="noopener noreferrer" class="project-link">
+									View Repository <span class="icon brands fa-github"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="project-card" data-category="ml">
+							<div>
+								<span class="project-badge">HR Analytics</span>
+								<h3>IBM Employee Attrition Analysis</h3>
+								<p>Investigates key workplace drivers behind employee turnover at IBM and builds predictive models to estimate attrition risk.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>Python</span>
+									<span>Scikit-Learn</span>
+									<span>EDA</span>
+								</div>
+								<a href="https://github.com/maranatha443/IBM-Employee-Attrition" target="_blank" rel="noopener noreferrer" class="project-link">
+									View Repository <span class="icon brands fa-github"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="project-card" data-category="eda">
+							<div>
+								<span class="project-badge">Financial Analytics</span>
+								<h3>Prosper Loan Data Analysis</h3>
+								<p>Analyzes 113,937 peer-to-peer loans to uncover relationships between borrower credit scores, income, debt ratios, and loan defaults.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>Python</span>
+									<span>Seaborn</span>
+									<span>Data Visualization</span>
+								</div>
+								<a href="https://github.com/maranatha443/Prosper-Loan-Data" target="_blank" rel="noopener noreferrer" class="project-link">
+									View Repository <span class="icon brands fa-github"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="project-card" data-category="eda">
+							<div>
+								<span class="project-badge">Data Wrangling</span>
+								<h3>WeRateDogs Twitter Archive Analysis</h3>
+								<p>Gathers, cleans, and merges multi-source Twitter archive data, JSON logs, and image predictions to extract engagement insights.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>Python</span>
+									<span>APIs & JSON</span>
+									<span>Data Cleaning</span>
+								</div>
+								<a href="https://github.com/maranatha443/WeRateDogs" target="_blank" rel="noopener noreferrer" class="project-link">
+									View Repository <span class="icon brands fa-github"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="project-card" data-category="ml">
+							<div>
+								<span class="project-badge">Time Series</span>
+								<h3>Predicting Stock Prices</h3>
+								<p>Applies time-series feature engineering and historical market modeling to forecast equity price movements, inspired by Dataquest.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>Python</span>
+									<span>Time Series</span>
+									<span>Forecasting</span>
+								</div>
+								<a href="https://github.com/maranatha443/Predicting-Stock-Prices" target="_blank" rel="noopener noreferrer" class="project-link">
+									View Repository <span class="icon brands fa-github"></span>
+								</a>
+							</div>
+						</div>
+
+						<div class="project-card" data-category="research">
+							<div>
+								<span class="project-badge">Published Research</span>
+								<h3>Food Price Volatility & Household Food Security</h3>
+								<p>Empirical study examining how agricultural price fluctuations impact household food security in Jos-North LGA, Plateau State, Nigeria.</p>
+							</div>
+							<div>
+								<div class="project-tags">
+									<span>Survey Design</span>
+									<span>Econometrics</span>
+									<span>Publication</span>
+								</div>
+								<a href="https://www.semanticscholar.org/paper/Effect-of-Food-Price-Volatility-on-Household-Food-Okeke-Agulu-Ojeifo/e102dd3568a96475191c45cadafb41508690cb03" target="_blank" rel="noopener noreferrer" class="project-link">
+									View Publication <span class="icon solid fa-external-link-alt"></span>
+								</a>
+							</div>
+						</div>
+
+					</div>
+				</article>
+
+				<!-- Contact -->
+				<article id="contact">
+					<h2 class="major">Contact</h2>
+					<p>Interested in collaborating on a data project, research study, or analytics role? Reach out directly via email or connect with me online:</p>
+
+					<div class="contact-card">
+						<div class="email-display">maranatha443@gmail.com</div>
+						<ul class="actions special">
+							<li><a href="mailto:maranatha443@gmail.com" class="button primary icon solid fa-envelope">Send Email</a></li>
+							<li><button type="button" id="copy-email-btn" class="button icon solid fa-copy">Copy Address</button></li>
+						</ul>
+					</div>
+
+					<ul class="icons" style="text-align: center;">
+						<li><a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="icon brands fa-twitter" aria-label="Twitter"><span class="label">Twitter</span></a></li>
+						<li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin-in" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
+						<li><a href="https://github.com/maranatha443" target="_blank" rel="noopener noreferrer" class="icon brands fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
+					</ul>
+				</article>
 
 			</div>
 
+			<!-- Footer -->
+			<footer id="footer">
+				<p class="copyright">&copy; Maranatha Concepts. Design: <a href="https://html5up.net" target="_blank" rel="noopener noreferrer">HTML5 UP</a>.</p>
+			</footer>
+
+		</div>
+
 		<!-- BG -->
-			<div id="bg"></div>
+		<div id="bg"></div>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+		<script>
+			// Interactive Project Category Filtering
+			document.querySelectorAll('.filter-btn').forEach(button => {
+				button.addEventListener('click', () => {
+					document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+					button.classList.add('active');
+
+					const filter = button.getAttribute('data-filter');
+					document.querySelectorAll('.project-card').forEach(card => {
+						const categories = card.getAttribute('data-category');
+						if (filter === 'all' || categories.includes(filter)) {
+							card.classList.remove('hidden');
+						} else {
+							card.classList.add('hidden');
+						}
+					});
+				});
+			});
+
+			// One-Click Email Copy
+			const copyBtn = document.getElementById('copy-email-btn');
+			if (copyBtn) {
+				copyBtn.addEventListener('click', () => {
+					navigator.clipboard.writeText('maranatha443@gmail.com').then(() => {
+						const originalText = copyBtn.textContent;
+						copyBtn.textContent = 'Copied!';
+						setTimeout(() => {
+							copyBtn.textContent = originalText;
+						}, 2000);
+					});
+				});
+			}
+		</script>
 
 	</body>
 </html>
