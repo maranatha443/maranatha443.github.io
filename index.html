@@ -1,600 +1,1041 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<title>Michael's Corner | Data Analyst & Researcher</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="icon" type="image/x-icon" href="images/fav.ico" />
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Michael's Corner</title>
+	<meta name="description" content="Portfolio of Gabriel Michael O., a Customer Insights, Process Improvement and Project Management professional with 6+ years of experience across maritime terminal logistics, operations consulting and education." />
+	<meta name="theme-color" content="#F2F5F0" />
+	<link rel="icon" type="image/x-icon" href="/images/fav.ico" />
 
-		<style>
-			:root {
-				--accent-primary: #38bdf8;
-				--accent-secondary: #34d399;
-				--card-bg: rgba(255, 255, 255, 0.05);
-				--card-border: rgba(255, 255, 255, 0.14);
-				--card-hover-border: rgba(56, 189, 248, 0.65);
-			}
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet" />
 
-			/* Enhanced Header & Avatar */
-			#header .logo {
-				border-color: var(--accent-primary);
-				box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-			}
+	<style>
+		/* ---------- Tokens ---------- */
+		:root {
+			--paper: #F2F5F0;
+			--surface: #FFFFFF;
+			--ink: #12263A;
+			--muted: #52657A;
+			--line: #CBD6CF;
+			--tint: #DDE7E1;
+			--link: #1D6A63;
 
-			#header .logo .icon {
-				color: var(--accent-primary);
-			}
+			/* Rogers' adoption curve: innovators -> laggards */
+			--c-innovators: #1B4965;
+			--c-early-adopters: #2A8C82;
+			--c-early-majority: #7DAA4F;
+			--c-late-majority: #E3A72F;
+			--c-laggards: #D1603D;
 
-			.hero-avatar {
-				width: 175px;
-				height: 175px;
-				border-radius: 50%;
-				object-fit: cover;
-				border: 3px solid var(--accent-primary);
-				box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
-				margin: 0.75rem auto 1.25rem auto;
-				display: block;
-				transition: transform 0.35s ease, box-shadow 0.35s ease;
-			}
+			--display: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+			--body: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-			.hero-avatar:hover {
-				transform: scale(1.04);
-				box-shadow: 0 0 38px rgba(52, 211, 153, 0.5);
-			}
+			--wrap: 72rem;
+			--gutter: clamp(1.25rem, 4vw, 2.5rem);
+			color-scheme: light;
+		}
 
-			.hero-role {
-				display: inline-block;
-				font-size: 0.8rem;
-				letter-spacing: 0.22rem;
-				text-transform: uppercase;
-				color: var(--accent-secondary);
-				font-weight: 600;
-				margin-bottom: 0.5rem;
-			}
+		*, *::before, *::after { box-sizing: border-box; }
 
-			.hero-tagline {
-				max-width: 36rem;
-				margin: 0 auto;
-				font-size: 0.95rem;
-				line-height: 1.7;
-				color: rgba(255, 255, 255, 0.88);
-			}
+		html {
+			scroll-behavior: smooth;
+			-webkit-text-size-adjust: 100%;
+		}
 
-			/* Modal Glassmorphism Upgrade */
-			#main article {
-				background-color: rgba(18, 22, 31, 0.92);
-				backdrop-filter: blur(12px);
-				-webkit-backdrop-filter: blur(12px);
-				border: 1px solid var(--card-border);
-				box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-			}
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font-family: var(--body);
+			font-size: 1.0625rem;
+			line-height: 1.7;
+			-webkit-font-smoothing: antialiased;
+		}
 
-			/* About Section Styling */
-			.about-split {
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				gap: 1.5rem;
-				margin-bottom: 1.75rem;
-			}
+		img { max-width: 100%; display: block; }
+		a { color: inherit; }
+		h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+		ul, ol { padding: 0; list-style: none; }
 
-			.about-photo {
-				width: 210px;
-				height: 210px;
-				border-radius: 16px;
-				object-fit: cover;
-				border: 1px solid var(--card-border);
-				box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-			}
+		:focus-visible {
+			outline: 3px solid var(--c-early-adopters);
+			outline-offset: 3px;
+			border-radius: 4px;
+		}
 
-			.stats-grid {
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-				gap: 0.85rem;
-				margin: 1.5rem 0;
-			}
+		.skip {
+			position: absolute;
+			left: 1rem;
+			top: -4rem;
+			background: var(--ink);
+			color: var(--paper);
+			padding: .6rem 1rem;
+			border-radius: 8px;
+			font-family: var(--display);
+			z-index: 100;
+		}
+		.skip:focus { top: 1rem; }
 
-			.stat-box {
-				background: var(--card-bg);
-				border: 1px solid var(--card-border);
-				border-radius: 10px;
-				padding: 1rem 0.5rem;
-				text-align: center;
-			}
+		.wrap {
+			width: min(100% - 2 * var(--gutter), var(--wrap));
+			margin-inline: auto;
+		}
 
-			.stat-number {
-				display: block;
-				font-size: 1.35rem;
-				font-weight: 700;
-				color: var(--accent-primary);
-				letter-spacing: 0.05rem;
-			}
+		/* ---------- Header ---------- */
+		.site-header {
+			position: sticky;
+			top: 0;
+			z-index: 50;
+			background: color-mix(in srgb, var(--paper) 88%, transparent);
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+			border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+		}
+		.site-header .wrap {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			padding-block: .9rem;
+		}
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: .6rem;
+			font-family: var(--display);
+			font-weight: 700;
+			font-size: 1.15rem;
+			letter-spacing: -.01em;
+			text-decoration: none;
+		}
+		.brand svg { width: 1.7rem; height: 1.7rem; }
+		.nav { display: flex; gap: .25rem; font-family: var(--display); font-weight: 500; font-size: .98rem; }
+		.nav a {
+			text-decoration: none;
+			padding: .45rem .85rem;
+			border-radius: 999px;
+			color: var(--muted);
+			transition: background-color .2s, color .2s;
+		}
+		.nav a:hover { color: var(--ink); background: var(--tint); }
+		.nav a[aria-current="true"] { color: var(--ink); background: var(--tint); }
+		.nav a.nav-resume { color: var(--paper); background: var(--ink); }
+		.nav a.nav-resume:hover { background: var(--link); color: #fff; }
 
-			.stat-label {
-				font-size: 0.7rem;
-				text-transform: uppercase;
-				letter-spacing: 0.1rem;
-				color: rgba(255, 255, 255, 0.75);
-			}
+		/* ---------- Hero ---------- */
+		.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) 0; }
+		.hero-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+			gap: clamp(2rem, 5vw, 4.5rem);
+			align-items: center;
+		}
+		.hero h1 {
+			font-family: var(--display);
+			font-weight: 700;
+			font-size: clamp(2.7rem, 7vw, 5.4rem);
+			line-height: .98;
+			letter-spacing: -.035em;
+			font-variation-settings: "opsz" 96;
+			text-wrap: balance;
+		}
+		.hero .tagline {
+			margin-top: 1.6rem;
+			max-width: 34rem;
+			font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+			line-height: 1.5;
+			color: var(--muted);
+		}
+		.hero .tagline strong { color: var(--ink); font-weight: 600; }
 
-			.skills-wrap {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem;
-				margin-top: 0.75rem;
-			}
+		.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			gap: .55rem;
+			font-family: var(--display);
+			font-weight: 600;
+			font-size: 1rem;
+			text-decoration: none;
+			padding: .85rem 1.4rem;
+			border-radius: 12px;
+			border: 1.5px solid var(--ink);
+			transition: background-color .2s, color .2s, border-color .2s;
+		}
+		.btn svg { width: 1.05rem; height: 1.05rem; }
+		.btn-primary { background: var(--ink); color: var(--paper); }
+		.btn-primary:hover { background: var(--link); border-color: var(--link); color: #fff; }
+		.btn-ghost { background: transparent; color: var(--ink); }
+		.btn-ghost:hover { background: var(--ink); color: var(--paper); }
 
-			.skill-pill {
-				background: rgba(56, 189, 248, 0.12);
-				border: 1px solid rgba(56, 189, 248, 0.35);
-				color: #e0f2fe;
-				padding: 0.35rem 0.8rem;
-				border-radius: 999px;
-				font-size: 0.75rem;
-				letter-spacing: 0.08rem;
-				text-transform: uppercase;
-				font-weight: 600;
-			}
+		.portrait {
+			justify-self: center;
+			width: min(20rem, 72vw);
+			aspect-ratio: 1;
+			padding: 6px;
+			border-radius: 50%;
+			/* ring segments follow the adoption-curve proportions */
+			background: conic-gradient(from 200deg,
+				var(--c-innovators) 0 2.5%,
+				var(--c-early-adopters) 2.5% 16%,
+				var(--c-early-majority) 16% 50%,
+				var(--c-late-majority) 50% 84%,
+				var(--c-laggards) 84% 100%);
+		}
+		.portrait img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 50%;
+			border: 6px solid var(--paper);
+		}
 
-			/* Project Filter Bar */
-			.filter-bar {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem;
-				margin-bottom: 1.5rem;
-			}
+		/* ---------- Adoption curve (hero centrepiece) ---------- */
+		.curve { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+		.curve-stage {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 24px;
+			padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 1rem;
+		}
+		.curve canvas {
+			display: block;
+			width: 100%;
+			height: clamp(11rem, 26vw, 17rem);
+			touch-action: pan-y;
+			cursor: crosshair;
+		}
+		.legend {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr 1fr 2fr; /* matches z = -3..3 */
+			border-top: 2px solid var(--ink);
+			margin-top: 2px;
+		}
+		.legend button {
+			appearance: none;
+			border: 0;
+			background: transparent;
+			color: var(--ink);
+			font: inherit;
+			text-align: left;
+			padding: .7rem .5rem .5rem 0;
+			cursor: pointer;
+			border-radius: 0 0 8px 8px;
+			position: relative;
+			min-width: 0;
+		}
+		.legend button::before {
+			content: "";
+			position: absolute;
+			left: 0; right: 4px; top: -4px;
+			height: 6px;
+			border-radius: 3px;
+			background: var(--seg);
+			opacity: .35;
+			transition: opacity .2s;
+		}
+		.legend button[aria-pressed="true"]::before,
+		.legend button.is-active::before { opacity: 1; }
+		.legend .name {
+			display: block;
+			font-family: var(--display);
+			font-weight: 600;
+			font-size: .95rem;
+			line-height: 1.2;
+			overflow-wrap: anywhere;
+		}
+		.legend .pct {
+			display: block;
+			font-family: var(--display);
+			font-size: .85rem;
+			color: var(--muted);
+		}
+		.curve-note {
+			display: flex;
+			justify-content: space-between;
+			gap: 1rem;
+			flex-wrap: wrap;
+			margin-top: 1rem;
+			padding-top: .9rem;
+			border-top: 1px solid var(--line);
+			font-size: .98rem;
+			color: var(--muted);
+			min-height: 3.4rem;
+		}
+		.curve-note b { color: var(--ink); font-family: var(--display); font-weight: 600; }
 
-			.filter-btn {
-				background: var(--card-bg) !important;
-				border: 1px solid var(--card-border) !important;
-				color: #ffffff !important;
-				height: 2.25rem !important;
-				line-height: 2.25rem !important;
-				padding: 0 1rem !important;
-				font-size: 0.7rem !important;
-				border-radius: 6px;
-				cursor: pointer;
-				transition: all 0.25s ease;
-			}
+		/* ---------- Sections ---------- */
+		.section { padding-block: clamp(4rem, 9vw, 7.5rem) 0; scroll-margin-top: 4rem; }
+		.section h2 {
+			font-family: var(--display);
+			font-weight: 700;
+			font-size: clamp(2rem, 4.2vw, 3.1rem);
+			line-height: 1.05;
+			letter-spacing: -.03em;
+		}
 
-			.filter-btn:hover,
-			.filter-btn.active {
-				background: rgba(56, 189, 248, 0.22) !important;
-				border-color: var(--accent-primary) !important;
-				color: var(--accent-primary) !important;
-			}
+		/* About */
+		.about-grid {
+			display: grid;
+			grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+			gap: clamp(2rem, 5vw, 4.5rem);
+			align-items: start;
+		}
+		.about-visual {
+			background: var(--tint);
+			border-radius: 28px;
+			padding: clamp(1rem, 3vw, 2rem);
+			position: sticky;
+			top: 6rem;
+		}
+		.about-visual img {
+			width: 100%;
+			height: auto;
+			mix-blend-mode: multiply; /* lets a white photo background melt into the panel */
+			border-radius: 12px;
+		}
+		.about-copy h2 { margin-bottom: 1.5rem; }
+		.about-copy p { max-width: 38rem; }
+		.about-copy p + p { margin-top: 1.1rem; }
 
-			/* Project Cards Grid */
-			.projects-grid {
-				display: grid;
-				grid-template-columns: repeat(2, 1fr);
-				gap: 1.25rem;
-				margin-top: 1rem;
-			}
+		.facts { margin-top: 2.4rem; border-top: 1px solid var(--ink); }
+		.facts div {
+			display: grid;
+			grid-template-columns: 9.5rem minmax(0, 1fr);
+			gap: 1rem;
+			padding: .8rem 0;
+			border-bottom: 1px solid var(--line);
+		}
+		.facts dt { font-family: var(--display); font-weight: 600; font-size: .98rem; color: var(--muted); }
+		.facts dd { font-size: 1rem; line-height: 1.5; }
 
-			.project-card {
-				background: var(--card-bg);
-				border: 1px solid var(--card-border);
-				border-radius: 12px;
-				padding: 1.35rem;
-				display: flex;
-				flex-direction: column;
-				justify-content: space-between;
-				transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-			}
+		.facts.wide div { grid-template-columns: 13rem minmax(0, 1fr); }
+		.facts dd ul li + li { margin-top: .3rem; }
+		.bullets { margin: .8rem 0 0 1.2rem; max-width: 40rem; list-style: disc; }
+		.bullets li { margin-top: .5rem; padding-left: .2rem; }
+		.bullets li::marker { color: var(--muted); }
+		.project p strong { font-family: var(--display); font-weight: 600; }
 
-			.project-card:hover {
-				transform: translateY(-4px);
-				border-color: var(--card-hover-border);
-				box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-			}
+		/* Projects */
+		.work-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+			gap: clamp(2rem, 5vw, 4.5rem);
+			align-items: start;
+		}
+		.work-side { position: sticky; top: 6rem; }
+		.work-side h2 { margin-bottom: 1.1rem; }
+		.work-side .lede { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+		.work-banner {
+			margin-top: 1.5rem;
+			width: 100%;
+			height: 8.5rem;
+			object-fit: cover;
+			border-radius: 16px;
+		}
+		.filters { margin-top: 1.5rem; display: grid; gap: .35rem; }
+		.filters button {
+			appearance: none;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: .8rem;
+			width: 100%;
+			font-family: var(--display);
+			font-weight: 500;
+			font-size: .98rem;
+			color: var(--ink);
+			background: transparent;
+			border: 1.5px solid transparent;
+			padding: .6rem .9rem;
+			border-radius: 12px;
+			cursor: pointer;
+			text-align: left;
+			transition: background-color .2s, border-color .2s;
+		}
+		.filters button:hover { background: var(--tint); }
+		.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+		.filters .n { font-size: .85rem; opacity: .7; font-variant-numeric: tabular-nums; }
+		.status { margin-top: .9rem; font-family: var(--display); font-size: .88rem; color: var(--muted); }
 
-			.project-card.hidden {
-				display: none;
-			}
+		.projects { border-bottom: 1px solid var(--line); }
+		.project {
+			display: grid;
+			grid-template-columns: 10.5rem minmax(0, 1fr);
+			gap: 1rem 2rem;
+			padding: 1.9rem 0;
+			border-top: 1px solid var(--line);
+		}
+		.project[hidden] { display: none; }
+		.p-meta { font-family: var(--display); font-size: .9rem; line-height: 1.35; color: var(--muted); }
+		.p-meta .kind {
+			display: flex;
+			align-items: center;
+			gap: .5rem;
+			font-weight: 600;
+			color: var(--ink);
+			font-size: .95rem;
+		}
+		.p-meta .kind::before {
+			content: "";
+			flex: none;
+			width: .65rem; height: .65rem;
+			border-radius: 50%;
+			background: var(--dot);
+		}
+		.p-meta .sub { display: block; margin-top: .35rem; padding-left: 1.15rem; }
+		.project h3 {
+			font-family: var(--display);
+			font-weight: 650;
+			font-size: clamp(1.2rem, 2.1vw, 1.5rem);
+			line-height: 1.22;
+			letter-spacing: -.015em;
+			text-wrap: balance;
+		}
+		.project h3 a {
+			text-decoration: none;
+			background-image: linear-gradient(var(--link), var(--link));
+			background-repeat: no-repeat;
+			background-position: 0 100%;
+			background-size: 0 2px;
+			transition: background-size .25s ease, color .2s;
+		}
+		.project h3 a:hover { color: var(--link); background-size: 100% 2px; }
+		.project h3 svg {
+			display: inline-block;
+			width: .8em; height: .8em;
+			margin-left: .3em;
+			vertical-align: -.02em;
+			opacity: .55;
+		}
+		.project p { margin-top: .7rem; max-width: 40rem; }
+		.project p a { color: var(--link); text-underline-offset: 3px; }
+		.objectives { margin: .7rem 0 0 1.4rem; max-width: 40rem; list-style: lower-alpha; }
+		.objectives.roman { list-style: lower-roman; }
+		.objectives li { margin-top: .4rem; padding-left: .3rem; }
+		.objectives li::marker { font-family: var(--display); color: var(--muted); }
 
-			.project-badge {
-				display: inline-block;
-				font-size: 0.65rem;
-				text-transform: uppercase;
-				letter-spacing: 0.12rem;
-				color: var(--accent-secondary);
-				margin-bottom: 0.45rem;
-				font-weight: 700;
-			}
+		/* Contact */
+		.contact {
+			margin-top: clamp(4rem, 9vw, 7.5rem);
+			background: var(--ink);
+			color: #E9F0EC;
+			border-radius: 32px 32px 0 0;
+			padding-block: clamp(3.5rem, 8vw, 6rem) 2rem;
+			scroll-margin-top: 2rem;
+		}
+		.contact h2 {
+			font-family: var(--display);
+			font-weight: 700;
+			font-size: clamp(2rem, 4.2vw, 3.1rem);
+			letter-spacing: -.03em;
+			line-height: 1.05;
+			color: #fff;
+		}
+		.contact p { margin-top: 1.4rem; max-width: 36rem; color: #B9C9C4; }
+		.mail {
+			display: inline-block;
+			margin-top: .6rem;
+			font-family: var(--display);
+			font-weight: 700;
+			font-size: clamp(1.35rem, 5.2vw, 3.6rem);
+			letter-spacing: -.03em;
+			line-height: 1.1;
+			color: #fff;
+			text-decoration: underline;
+			text-decoration-thickness: 3px;
+			text-underline-offset: .18em;
+			text-decoration-color: var(--c-late-majority);
+			overflow-wrap: anywhere;
+			transition: text-decoration-color .2s;
+		}
+		.mail:hover { text-decoration-color: var(--c-laggards); }
+		.socials { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+		.socials a {
+			display: inline-flex;
+			align-items: center;
+			gap: .6rem;
+			font-family: var(--display);
+			font-weight: 600;
+			text-decoration: none;
+			color: #fff;
+			padding: .7rem 1.15rem;
+			border-radius: 12px;
+			border: 1.5px solid #3C5670;
+			transition: background-color .2s, border-color .2s, color .2s;
+		}
+		.socials a:hover { background: #fff; color: var(--ink); border-color: #fff; }
+		.socials svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+		.contact :focus-visible { outline-color: var(--c-late-majority); }
 
-			.project-card h3 {
-				font-size: 0.95rem;
-				line-height: 1.45;
-				margin-bottom: 0.65rem;
-				text-transform: none;
-				letter-spacing: 0.03rem;
-			}
+		.site-footer {
+			margin-top: clamp(3rem, 7vw, 5rem);
+			padding-top: 1.3rem;
+			border-top: 1px solid #2B4660;
+			font-family: var(--display);
+			font-size: .92rem;
+			color: #8FA6A0;
+		}
+		.site-footer a { color: #fff; text-underline-offset: 3px; }
 
-			.project-card p {
-				font-size: 0.85rem;
-				line-height: 1.6;
-				color: rgba(255, 255, 255, 0.8);
-				margin-bottom: 1rem;
-			}
+		/* ---------- Responsive ---------- */
+		@media (max-width: 62rem) {
+			.work-grid { grid-template-columns: 1fr; }
+			.work-side { position: static; }
+			.filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		}
+		@media (max-width: 52rem) {
+			.hero-grid { grid-template-columns: 1fr; }
+			.portrait { order: -1; justify-self: start; width: 11rem; }
+			.about-grid { grid-template-columns: 1fr; }
+			.about-visual { position: static; }
+		}
+		@media (max-width: 40rem) {
+			.site-header { position: static; }
+			.site-header .wrap { flex-direction: column; align-items: flex-start; gap: .5rem; }
+			.nav { margin-left: -.5rem; flex-wrap: wrap; }
+			.project { grid-template-columns: 1fr; gap: .8rem; padding: 1.6rem 0; }
+			.facts div, .facts.wide div { grid-template-columns: 1fr; gap: .15rem; }
+			.legend .name { font-size: .78rem; }
+			.legend .pct { font-size: .75rem; }
+			.legend button { padding-right: .25rem; }
+			.contact { border-radius: 24px 24px 0 0; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			* { transition: none !important; }
+		}
+	</style>
+</head>
+<body>
+	<a class="skip" href="#intro">Skip to content</a>
 
-			.project-tags {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.35rem;
-				margin-bottom: 1rem;
-			}
-
-			.project-tags span {
-				font-size: 0.65rem;
-				background: rgba(255, 255, 255, 0.08);
-				padding: 0.2rem 0.55rem;
-				border-radius: 4px;
-				color: rgba(255, 255, 255, 0.85);
-			}
-
-			.project-link {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.4rem;
-				font-size: 0.75rem;
-				font-weight: 600;
-				text-transform: uppercase;
-				letter-spacing: 0.1rem;
-				color: var(--accent-primary);
-				border-bottom: none !important;
-			}
-
-			.project-link:hover {
-				color: var(--accent-secondary);
-			}
-
-			/* Contact Box */
-			.contact-card {
-				background: var(--card-bg);
-				border: 1px solid var(--card-border);
-				border-radius: 12px;
-				padding: 1.5rem;
-				margin-bottom: 1.5rem;
-				text-align: center;
-			}
-
-			.email-display {
-				font-size: 1rem;
-				font-weight: 600;
-				color: var(--accent-primary);
-				margin-bottom: 1rem;
-				word-break: break-all;
-			}
-
-			@media screen and (max-width: 736px) {
-				.projects-grid {
-					grid-template-columns: 1fr;
-				}
-				.stats-grid {
-					grid-template-columns: 1fr;
-				}
-				.hero-avatar {
-					width: 145px;
-					height: 145px;
-				}
-			}
-		</style>
-	</head>
-	<body class="is-preload">
-
-		<!-- Wrapper -->
-		<div id="wrapper">
-
-			<!-- Header -->
-			<header id="header">
-				<div class="logo">
-					<span class="icon solid fa-chart-line"></span>
-				</div>
-				<div class="content">
-					<div class="inner">
-						<span class="hero-role">Data Analyst &bull; Researcher &bull; BI Developer</span>
-						<h1>Michael's Corner</h1>
-						<img src="images/Profile_pic_ai.jpeg" alt="Portrait of Gabriel Michael O." class="hero-avatar" />
-						<p class="hero-tagline">
-							Integrity, Professionalism, and Adaptability coupled with Efficiency.<br />
-							Transforming complex datasets into clear, actionable insights. Feel free to <a href="#work">explore my work</a>.
-						</p>
-					</div>
-				</div>
-				<nav>
-					<ul>
-						<li><a href="#intro">About</a></li>
-						<li><a href="#work">Projects</a></li>
-						<li><a href="assets/Gabriel-Michael-O.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
-						<li><a href="#contact">Contact</a></li>
-					</ul>
-				</nav>
-			</header>
-
-			<!-- Main -->
-			<div id="main">
-
-				<!-- Intro / About -->
-				<article id="intro">
-					<h2 class="major">About Me</h2>
-					<div class="about-split">
-						<img src="images/Michael-removebg-preview.jpg" alt="Gabriel Michael O." class="about-photo" />
-					</div>
-
-					<div class="stats-grid">
-						<div class="stat-box">
-							<span class="stat-number">4+ Yrs</span>
-							<span class="stat-label">Data & Research</span>
-						</div>
-						<div class="stat-box">
-							<span class="stat-number">8+</span>
-							<span class="stat-label">Featured Studies</span>
-						</div>
-						<div class="stat-box">
-							<span class="stat-number">7+ Tools</span>
-							<span class="stat-label">Analytics Stack</span>
-						</div>
-					</div>
-
-					<p>A skilled data professional with over 4 years of experience in research design, data analysis, and data visualization. Equipped with a Higher National Diploma in Agricultural Extension and Management and extensive training in modern data analytics workflows.</p>
-					<p>Adept at conducting targeted surveys, analyzing messy data to uncover insights, and generating comprehensive reports to drive evidence-based decisions, with demonstrated ability to build interactive dashboards that communicate complex findings clearly.</p>
-
-					<h3>Core Technical Toolkit</h3>
-					<div class="skills-wrap">
-						<span class="skill-pill">Python</span>
-						<span class="skill-pill">SQL</span>
-						<span class="skill-pill">R</span>
-						<span class="skill-pill">Power BI</span>
-						<span class="skill-pill">Tableau</span>
-						<span class="skill-pill">SPSS</span>
-						<span class="skill-pill">Stata</span>
-						<span class="skill-pill">Excel</span>
-						<span class="skill-pill">Machine Learning</span>
-					</div>
-				</article>
-
-				<!-- Work / Projects -->
-				<article id="work">
-					<h2 class="major">Projects</h2>
-					<span class="image main"><img src="images/projects.jpg" alt="Data analytics projects banner" /></span>
-					<p>All projects are original and available for re-use under the Creative Commons license. Filter by category below:</p>
-
-					<div class="filter-bar" role="group" aria-label="Filter projects">
-						<button type="button" class="filter-btn active" data-filter="all">All (8)</button>
-						<button type="button" class="filter-btn" data-filter="ml">Machine Learning</button>
-						<button type="button" class="filter-btn" data-filter="eda">Data Analysis</button>
-						<button type="button" class="filter-btn" data-filter="research">Academic & Policy</button>
-					</div>
-
-					<div class="projects-grid">
-
-						<div class="project-card" data-category="research eda">
-							<div>
-								<span class="project-badge">Policy & Economics</span>
-								<h3>Education Funding & Government Expenditure Trends in Nigeria</h3>
-								<p>Analyzes 10 years of World Bank data (2010–2022) to investigate Nigerian federal education budget allocations and spending decline.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>World Bank Data</span>
-									<span>Regression</span>
-									<span>Policy</span>
-								</div>
-								<a href="https://docs.google.com/document/d/e/2PACX-1vTyJDTsSR_8jRXanAEqErAeGaOhZlmFo6igpHctBPGgPr1XXOpzGJbP7Gl-fNr-UMYnbiIPD4caHWL_/pub" target="_blank" rel="noopener noreferrer" class="project-link">
-									Read Article <span class="icon solid fa-arrow-right"></span>
-								</a>
-							</div>
-						</div>
-
-						<div class="project-card" data-category="eda">
-							<div>
-								<span class="project-badge">Udacity Nanodegree</span>
-								<h3>FBI Gun Data Analysis</h3>
-								<p>Explores state-by-state distributions and multi-year trends in U.S. firearm background checks using the FBI NICS dataset.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>Python</span>
-									<span>Pandas</span>
-									<span>Matplotlib</span>
-								</div>
-								<a href="https://github.com/maranatha443/FBI-Gun-Data" target="_blank" rel="noopener noreferrer" class="project-link">
-									View Repository <span class="icon brands fa-github"></span>
-								</a>
-							</div>
-						</div>
-
-						<div class="project-card" data-category="ml research">
-							<div>
-								<span class="project-badge">Predictive Modeling</span>
-								<h3>Farmers' Technology Adoption Analysis</h3>
-								<p>Investigates innovation drivers among farmers in Plateau State, trains adoption prediction models, and segments adopters into clusters.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>Python</span>
-									<span>Clustering</span>
-									<span>Classification</span>
-								</div>
-								<a href="https://github.com/maranatha443/Farmer-Adoption-Prediction-and-Clustering" target="_blank" rel="noopener noreferrer" class="project-link">
-									View Repository <span class="icon brands fa-github"></span>
-								</a>
-							</div>
-						</div>
-
-						<div class="project-card" data-category="ml">
-							<div>
-								<span class="project-badge">HR Analytics</span>
-								<h3>IBM Employee Attrition Analysis</h3>
-								<p>Investigates key workplace drivers behind employee turnover at IBM and builds predictive models to estimate attrition risk.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>Python</span>
-									<span>Scikit-Learn</span>
-									<span>EDA</span>
-								</div>
-								<a href="https://github.com/maranatha443/IBM-Employee-Attrition" target="_blank" rel="noopener noreferrer" class="project-link">
-									View Repository <span class="icon brands fa-github"></span>
-								</a>
-							</div>
-						</div>
-
-						<div class="project-card" data-category="eda">
-							<div>
-								<span class="project-badge">Financial Analytics</span>
-								<h3>Prosper Loan Data Analysis</h3>
-								<p>Analyzes 113,937 peer-to-peer loans to uncover relationships between borrower credit scores, income, debt ratios, and loan defaults.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>Python</span>
-									<span>Seaborn</span>
-									<span>Data Visualization</span>
-								</div>
-								<a href="https://github.com/maranatha443/Prosper-Loan-Data" target="_blank" rel="noopener noreferrer" class="project-link">
-									View Repository <span class="icon brands fa-github"></span>
-								</a>
-							</div>
-						</div>
-
-						<div class="project-card" data-category="eda">
-							<div>
-								<span class="project-badge">Data Wrangling</span>
-								<h3>WeRateDogs Twitter Archive Analysis</h3>
-								<p>Gathers, cleans, and merges multi-source Twitter archive data, JSON logs, and image predictions to extract engagement insights.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>Python</span>
-									<span>APIs & JSON</span>
-									<span>Data Cleaning</span>
-								</div>
-								<a href="https://github.com/maranatha443/WeRateDogs" target="_blank" rel="noopener noreferrer" class="project-link">
-									View Repository <span class="icon brands fa-github"></span>
-								</a>
-							</div>
-						</div>
-
-						<div class="project-card" data-category="ml">
-							<div>
-								<span class="project-badge">Time Series</span>
-								<h3>Predicting Stock Prices</h3>
-								<p>Applies time-series feature engineering and historical market modeling to forecast equity price movements, inspired by Dataquest.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>Python</span>
-									<span>Time Series</span>
-									<span>Forecasting</span>
-								</div>
-								<a href="https://github.com/maranatha443/Predicting-Stock-Prices" target="_blank" rel="noopener noreferrer" class="project-link">
-									View Repository <span class="icon brands fa-github"></span>
-								</a>
-							</div>
-						</div>
-
-						<div class="project-card" data-category="research">
-							<div>
-								<span class="project-badge">Published Research</span>
-								<h3>Food Price Volatility & Household Food Security</h3>
-								<p>Empirical study examining how agricultural price fluctuations impact household food security in Jos-North LGA, Plateau State, Nigeria.</p>
-							</div>
-							<div>
-								<div class="project-tags">
-									<span>Survey Design</span>
-									<span>Econometrics</span>
-									<span>Publication</span>
-								</div>
-								<a href="https://www.semanticscholar.org/paper/Effect-of-Food-Price-Volatility-on-Household-Food-Okeke-Agulu-Ojeifo/e102dd3568a96475191c45cadafb41508690cb03" target="_blank" rel="noopener noreferrer" class="project-link">
-									View Publication <span class="icon solid fa-external-link-alt"></span>
-								</a>
-							</div>
-						</div>
-
-					</div>
-				</article>
-
-				<!-- Contact -->
-				<article id="contact">
-					<h2 class="major">Contact</h2>
-					<p>Interested in collaborating on a data project, research study, or analytics role? Reach out directly via email or connect with me online:</p>
-
-					<div class="contact-card">
-						<div class="email-display">maranatha443@gmail.com</div>
-						<ul class="actions special">
-							<li><a href="mailto:maranatha443@gmail.com" class="button primary icon solid fa-envelope">Send Email</a></li>
-							<li><button type="button" id="copy-email-btn" class="button icon solid fa-copy">Copy Address</button></li>
-						</ul>
-					</div>
-
-					<ul class="icons" style="text-align: center;">
-						<li><a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="icon brands fa-twitter" aria-label="Twitter"><span class="label">Twitter</span></a></li>
-						<li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin-in" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
-						<li><a href="https://github.com/maranatha443" target="_blank" rel="noopener noreferrer" class="icon brands fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
-					</ul>
-				</article>
-
-			</div>
-
-			<!-- Footer -->
-			<footer id="footer">
-				<p class="copyright">&copy; Maranatha Concepts. Design: <a href="https://html5up.net" target="_blank" rel="noopener noreferrer">HTML5 UP</a>.</p>
-			</footer>
-
+	<!-- Header -->
+	<header class="site-header">
+		<div class="wrap">
+			<a class="brand" href="#top" aria-label="Michael's Corner, back to top">
+				<svg viewBox="0 0 32 32" aria-hidden="true">
+					<circle cx="6" cy="24" r="3.4" fill="#1B4965"/>
+					<circle cx="12" cy="17" r="3.4" fill="#2A8C82"/>
+					<circle cx="18.5" cy="9" r="3.4" fill="#7DAA4F"/>
+					<circle cx="25" cy="17" r="3.4" fill="#E3A72F"/>
+					<circle cx="29" cy="25" r="2.6" fill="#D1603D"/>
+				</svg>
+				Michael's Corner
+			</a>
+			<nav class="nav" aria-label="Primary">
+				<a href="#intro">About</a>
+				<a href="#experience">Experience</a>
+				<a href="#work">Projects</a>
+				<a href="#contact">Contact</a>
+				<a class="nav-resume" href="assets/Gabriel-Michael-O.pdf">Resume</a>
+			</nav>
 		</div>
+	</header>
 
-		<!-- BG -->
-		<div id="bg"></div>
+	<main id="top">
 
-		<!-- Scripts -->
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
+		<!-- Hero -->
+		<section class="hero">
+			<div class="wrap">
+				<div class="hero-grid">
+					<div>
+						<h1>Welcome to Michael's Corner</h1>
+						<p class="tagline"><strong>Integrity, Professionalism, Adaptability,</strong> coupled with Efficiency. Feel free to <a href="#work">explore.</a></p>
+						<div class="actions">
+							<a class="btn btn-primary" href="#work">
+								View projects
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+							</a>
+							<a class="btn btn-ghost" href="assets/Gabriel-Michael-O.pdf">Open resume</a>
+						</div>
+					</div>
+					<div class="portrait">
+						<img src="images/Profile_pic_ai.jpeg" alt="Portrait of Michael" width="300" height="300" />
+					</div>
+				</div>
 
-		<script>
-			// Interactive Project Category Filtering
-			document.querySelectorAll('.filter-btn').forEach(button => {
-				button.addEventListener('click', () => {
-					document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-					button.classList.add('active');
+				<!-- Interactive adoption curve -->
+				<div class="curve" id="curve-block">
+					<div class="curve-stage">
+						<canvas id="curve" role="img" aria-label="Dot plot of farmers on a bell curve, split into five adoption groups from innovators to laggards"></canvas>
+						<div class="legend" id="legend">
+							<button type="button" style="--seg:var(--c-innovators)" data-i="0" aria-pressed="false"><span class="name">Innovators</span><span class="pct">2.5%</span></button>
+							<button type="button" style="--seg:var(--c-early-adopters)" data-i="1" aria-pressed="false"><span class="name">Early adopters</span><span class="pct">13.5%</span></button>
+							<button type="button" style="--seg:var(--c-early-majority)" data-i="2" aria-pressed="false"><span class="name">Early majority</span><span class="pct">34%</span></button>
+							<button type="button" style="--seg:var(--c-late-majority)" data-i="3" aria-pressed="false"><span class="name">Late majority</span><span class="pct">34%</span></button>
+							<button type="button" style="--seg:var(--c-laggards)" data-i="4" aria-pressed="false"><span class="name">Laggards</span><span class="pct">16%</span></button>
+						</div>
+						<div class="curve-note" id="curve-note" aria-live="polite">
+							<span>Each dot is a farmer. This is the adoption model behind my <a href="https://github.com/maranatha443/Farmer-Adoption-Prediction-and-Clustering">Farmers' Technology Adoption</a> project. Hover or tap a group.</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 
-					const filter = button.getAttribute('data-filter');
-					document.querySelectorAll('.project-card').forEach(card => {
-						const categories = card.getAttribute('data-category');
-						if (filter === 'all' || categories.includes(filter)) {
-							card.classList.remove('hidden');
-						} else {
-							card.classList.add('hidden');
-						}
+		<!-- Intro -->
+		<section class="section" id="intro">
+			<div class="wrap about-grid">
+				<div class="about-visual">
+					<img src="images/Michael-removebg-preview.jpg" alt="Michael" width="500" height="300" />
+				</div>
+				<div class="about-copy">
+					<h2>Intro</h2>
+					<p>Customer Insights, Process Improvement, and Project Management professional with over 6 years of progressive experience across maritime terminal logistics, operations consulting, and education sectors. Equipped with a Postgraduate Degree in Management, Google Project Management Certificate, London Port Academy Operations Certification, Lean Six Sigma Yellow Belt, and advanced analytics skills in SQL, Python, Power BI, and Tableau.</p>
+					<p>Proven track record of launching enterprise CRM solutions, supporting 4 Lean Six Sigma Green Belt projects to completion, managing 110+ key accounts, and driving operational excellence.</p>
+
+					<dl class="facts">
+						<div><dt>Experience</dt><dd>6+ years</dd></div>
+						<div><dt>Currently</dt><dd>Customer Insights Analyst, Tin Can Island Container Terminal, Lagos</dd></div>
+						<div><dt>Education</dt><dd>PGD Management, Ahmadu Bello University, Zaria</dd></div>
+						<div><dt>Analytics and AI</dt><dd>SQL, Python, R, IBM SPSS, Stata, Minitab, Generative AI and Microsoft Copilot, Advanced Excel, Google Sheets</dd></div>
+						<div><dt>Business intelligence</dt><dd>Power BI, Tableau, CRM implementation and administration, dashboard design, KPI reporting</dd></div>
+						<div><dt>Process excellence</dt><dd>Lean Six Sigma (Yellow Belt), Daily Management Systems, Project Hopper, Problem Solving Process, root cause analysis</dd></div>
+						<div><dt>Terminal operations</dt><dd>Integrated terminal planning, operations control room</dd></div>
+						<div><dt>Leadership</dt><dd>Agile and Waterfall, stakeholder management, strategic planning, key account management, customer experience, workforce scheduling</dd></div>
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<!-- Experience -->
+		<section class="section" id="experience">
+			<div class="wrap work-grid">
+				<div class="work-side">
+					<h2>Experience</h2>
+					<p class="lede">Over 6 years across maritime terminal logistics, operations consulting, and education.</p>
+				</div>
+				<ul class="projects">
+
+					<li class="project" style="--dot:var(--c-late-majority)">
+						<div class="p-meta"><span class="kind">07/2025 to present</span><span class="sub">Lagos, Nigeria</span></div>
+						<div>
+							<h3>Customer Insights Analyst</h3>
+							<p><strong>Tin Can Island Container Terminal</strong></p>
+							<ul class="bullets">
+								<li>Partnered with cross-functional teams to design, test, and launch the organization's enterprise CRM system, overseeing post-launch issue resolution for internal staff and external clients while scoping 6 to 7 enhancement projects for the upcoming year.</li>
+								<li>Managed 110 key accounts within a high-volume maritime container terminal environment, driving client retention and satisfaction through proactive relationship management and timely query resolution.</li>
+								<li>Served as Departmental Lean Ambassador, coordinating with the Process Excellence team to deploy continuous improvement frameworks and actively supporting 4 Lean Six Sigma Green Belt projects to full completion.</li>
+								<li>Owned and administered departmental operational governance tools, including Daily Management Systems (DMS), Project Hopper, and Problem Solving Process (PSP) trackers, to eliminate bottlenecks and sustain process gains.</li>
+							</ul>
+						</div>
+					</li>
+
+					<li class="project" style="--dot:var(--c-early-adopters)">
+						<div class="p-meta"><span class="kind">06/2024 to 07/2025</span><span class="sub">Lagos, Nigeria</span></div>
+						<div>
+							<h3>Customer Insights Officer</h3>
+							<p><strong>Workforce Group</strong></p>
+							<ul class="bullets">
+								<li>Spearheaded process improvement initiatives and built custom business solutions and automated data processing tools, reducing manual reporting turnaround time and improving operational accuracy.</li>
+								<li>Initiated tenure as Departmental Lean Ambassador on-site at TICT, partnering with the Process Excellence team to introduce continuous improvement practices ahead of transitioning to a direct role.</li>
+								<li>Analyzed multi-channel customer datasets using SQL, Python, R, Power BI, and Tableau to uncover behavioral trends, service bottlenecks, and retention drivers.</li>
+							</ul>
+						</div>
+					</li>
+
+					<li class="project" style="--dot:var(--c-early-adopters)">
+						<div class="p-meta"><span class="kind">04/2023 to 05/2024</span><span class="sub">Lagos, Nigeria</span></div>
+						<div>
+							<h3>Analyst, Customer Insights</h3>
+							<p><strong>New Globe Education Services Limited</strong></p>
+							<ul class="bullets">
+								<li>Directed the end-to-end design, execution, and analysis of 4+ targeted customer satisfaction surveys per term using SQL, Excel, and Google Sheets.</li>
+								<li>Built interactive Power BI dashboards and technical reports that gave leadership real-time visibility into stakeholder feedback and program impact.</li>
+								<li>Supervised and trained project based teams of field enumerators, enforcing strict quality controls to ensure precise data collection.</li>
+							</ul>
+						</div>
+					</li>
+
+					<li class="project" style="--dot:var(--c-early-adopters)">
+						<div class="p-meta"><span class="kind">09/2022 to 02/2023</span><span class="sub">Atlanta, GA (remote)</span></div>
+						<div>
+							<h3>Product Analyst</h3>
+							<p><strong>Concierge LLC</strong></p>
+							<ul class="bullets">
+								<li>Conducted quantitative product performance research using IBM SPSS, identifying 15 high-performing products that directly increased revenue and profit margins.</li>
+								<li>Managed targeted social media advertising campaigns that generated 10,000+ views and optimized e-commerce store layouts via CMS platforms to improve user experience.</li>
+							</ul>
+						</div>
+					</li>
+
+					<li class="project" style="--dot:var(--c-early-adopters)">
+						<div class="p-meta"><span class="kind">09/2019 to 02/2022</span><span class="sub">Ogun, Nigeria</span></div>
+						<div>
+							<h3>Consultant</h3>
+							<p><strong>Beracha Agro Farm</strong></p>
+							<ul class="bullets">
+								<li>Performed root cause analysis on operational deviations and implemented corrective action plans to improve farm efficiency.</li>
+								<li>Optimized daily workforce schedules and shift rotations to maximize labor utilization and meet daily staffing targets.</li>
+								<li>Compiled daily efficiency reports, providing management with data-backed recommendations on resource allocation.</li>
+							</ul>
+						</div>
+					</li>
+
+				</ul>
+			</div>
+		</section>
+
+		<!-- Education and certifications -->
+		<section class="section" id="education">
+			<div class="wrap work-grid">
+				<div class="work-side">
+					<h2>Education and certifications</h2>
+				</div>
+				<div>
+					<dl class="facts wide" style="margin-top:0">
+						<div><dt>2026</dt><dd><strong>PGD, Management</strong><br>Ahmadu Bello University, Zaria</dd></div>
+						<div><dt>2019</dt><dd><strong>HND, Agricultural Extension and Management</strong><br>Federal College of Forestry, Jos</dd></div>
+						<div><dt>2011</dt><dd><strong>ND, Agricultural Engineering Technology</strong><br>Federal College of Forestry Mechanization, Kaduna</dd></div>
+					</dl>
+					<dl class="facts wide">
+						<div><dt>Project management and leadership</dt><dd><ul>
+							<li>Google Project Management Certificate</li>
+							<li>Grow Leadership Program (Africa Global Logistics)</li>
+							<li>Customer Service Excellence Programme (Human Capital Partners)</li>
+						</ul></dd></div>
+						<div><dt>Maritime operations and process excellence</dt><dd><ul>
+							<li>Certificate in Operations Control Room and Integrated Terminal Planning (London Port Academy)</li>
+							<li>Lean Six Sigma Yellow Belt (TICT)</li>
+						</ul></dd></div>
+						<div><dt>Data analytics, AI and cloud</dt><dd><ul>
+							<li>Udacity Data Analyst Nanodegree</li>
+							<li>Google Data Analytics Certificate</li>
+							<li>AWS Machine Learning Foundations</li>
+							<li>Career Essentials in Generative AI (Microsoft and LinkedIn)</li>
+							<li>SQL Intermediate and Python Certificates (HackerRank)</li>
+						</ul></dd></div>
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<!-- Work -->
+		<section class="section" id="work">
+			<div class="wrap work-grid">
+				<div class="work-side">
+					<h2>Projects</h2>
+					<p class="lede">All projects are original and available for re-use under the creative commons licence. Some of the prominent ones are:</p>
+					<img class="work-banner" src="images/projects.jpg" alt="Projects" />
+
+					<div class="filters" role="group" aria-label="Filter projects">
+						<button type="button" data-filter="all" aria-pressed="true">All projects <span class="n">8</span></button>
+						<button type="button" data-filter="research" aria-pressed="false">Research <span class="n">2</span></button>
+						<button type="button" data-filter="udacity" aria-pressed="false">Udacity coursework <span class="n">3</span></button>
+						<button type="button" data-filter="practice" aria-pressed="false">Personal and practice <span class="n">3</span></button>
+					</div>
+					<p class="status" id="status" aria-live="polite">Showing all 8 projects</p>
+				</div>
+
+				<ul class="projects" id="projects">
+
+					<li class="project" data-group="research" style="--dot:var(--c-innovators)">
+						<div class="p-meta"><span class="kind">Article</span><span class="sub">World Bank data, 2010 to 2022</span></div>
+						<div>
+							<h3><a href="https://docs.google.com/document/d/e/2PACX-1vTyJDTsSR_8jRXanAEqErAeGaOhZlmFo6igpHctBPGgPr1XXOpzGJbP7Gl-fNr-UMYnbiIPD4caHWL_/pub">Analysis of Education Funding and Government Expenditure Trends in Nigeria: A Concerning Decline<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>This is an article using data gathered from World Bank to investigate the Nigerian government funding in Education for a period of 10 years, spanning 2010-2022.</p>
+						</div>
+					</li>
+
+					<li class="project" data-group="udacity" style="--dot:var(--c-early-adopters)">
+						<div class="p-meta"><span class="kind">Udacity Nanodegree</span><span class="sub">Background checks, USA</span></div>
+						<div>
+							<h3><a href="https://github.com/maranatha443/FBI-Gun-Data">FBI Gun Data Analysis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>This is a project with a dataset containing details about background checks carried out in the United States of America (USA) by the Federal Bureau of Investigation (FBI) within a specified time period. It is one of three Udacity Nanodegree related projects.</p>
+						</div>
+					</li>
+
+					<li class="project" data-group="practice" style="--dot:var(--c-early-majority)">
+						<div class="p-meta"><span class="kind">Personal project</span><span class="sub">EDA, prediction and clustering</span></div>
+						<div>
+							<h3><a href="https://github.com/maranatha443/Farmer-Adoption-Prediction-and-Clustering">Farmers' Technology Adoption Analysis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>This is a personal project with objectives of:</p>
+							<ol class="objectives">
+								<li>Investigating the factors influencing adoption of innovation among farmers (hopefully generalizable). This will be achieved through Exploratory Data Analysis.</li>
+								<li>Predicting farmers' likelihood to adopt innovation. A model will be trained with the available data to achieve this.</li>
+								<li>Assigning individual farmers to various adoption clusters (Innovators....Laggards). Clustering will come into play here.</li>
+							</ol>
+						</div>
+					</li>
+
+					<li class="project" data-group="practice" style="--dot:var(--c-early-majority)">
+						<div class="p-meta"><span class="kind">Beginner project</span><span class="sub">Employee retention</span></div>
+						<div>
+							<h3><a href="https://github.com/maranatha443/IBM-Employee-Attrition">IBM Employee Attrition Analysis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>This is a beginner project. The essence of this work is to investigate, with the limited data given, the rate of employee retention at IBM and see if:</p>
+							<ol class="objectives roman">
+								<li>there are any insights to be derived</li>
+								<li>it is possible to make predictions and generalisations within set limits.</li>
+							</ol>
+						</div>
+					</li>
+
+					<li class="project" data-group="udacity" style="--dot:var(--c-early-adopters)">
+						<div class="p-meta"><span class="kind">Udacity Data Analyst track</span><span class="sub">Loan data</span></div>
+						<div>
+							<h3><a href="https://github.com/maranatha443/Prosper-Loan-Data">Prosper Loan Data Analysis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>Analysis of loans issued by Prosper was carried out as a part of the Udacity Data Analyst track.</p>
+						</div>
+					</li>
+
+					<li class="project" data-group="udacity" style="--dot:var(--c-early-adopters)">
+						<div class="p-meta"><span class="kind">Udacity Data Analyst track</span><span class="sub">Data wrangling</span></div>
+						<div>
+							<h3><a href="https://github.com/maranatha443/WeRateDogs">Analysis of WeRateDogs data<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>This project focused more on data wrangling as a part of the Udacity Data Analyst track. It involved the wrangling, analyzing, and visualizing of datasets associated with the tweet archive of Twitter user @dog_rates, also known as WeRateDogs. From the documentation given, WeRateDogs is a Twitter account that rates people's dogs with a humorous comment about the dog.</p>
+						</div>
+					</li>
+
+					<li class="project" data-group="practice" style="--dot:var(--c-early-majority)">
+						<div class="p-meta"><span class="kind">Beginner project</span><span class="sub">Time series</span></div>
+						<div>
+							<h3><a href="https://github.com/maranatha443/Predicting-Stock-Prices">Predicting Stock Prices<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>This is to demonstrate time series knowledge via prediction of stock prices from historical data, and is another beginner project inspired by <a href="https://www.dataquest.io/">Dataquest.</a></p>
+						</div>
+					</li>
+
+					<li class="project" data-group="research" style="--dot:var(--c-innovators)">
+						<div class="p-meta"><span class="kind">Research paper</span><span class="sub">Plateau State, Nigeria</span></div>
+						<div>
+							<h3><a href="https://www.semanticscholar.org/paper/Effect-of-Food-Price-Volatility-on-Household-Food-Okeke-Agulu-Ojeifo/e102dd3568a96475191c45cadafb41508690cb03">Effect of Food Price Volatility on Household Food Security in Jos-North Local Government Area of Plateau State, Nigeria<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></h3>
+							<p>This study investigated the effect of food price volatility on food security status of households in Jos-North Local Government Area of Plateau State, Nigeria.</p>
+						</div>
+					</li>
+
+				</ul>
+			</div>
+		</section>
+
+		<!-- Contact -->
+		<section class="contact" id="contact">
+			<div class="wrap">
+				<h2>Contact</h2>
+				<p>Based in Lagos, Nigeria. Send me a mail at</p>
+				<a class="mail" href="mailto:maranatha443@gmail.com">maranatha443@gmail.com</a>
+				<p style="margin-top:1.6rem">or link up with me via the media below:</p>
+				<ul class="socials">
+					<li><a href="https://twitter.com/maranathaJesu">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+						Twitter</a></li>
+					<li><a href="https://www.linkedin.com/in/gabriel-michael-o/">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+						LinkedIn</a></li>
+					<li><a href="https://github.com/maranatha443">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+						GitHub</a></li>
+				</ul>
+
+				<footer class="site-footer">
+					<p style="margin:0;color:inherit">&copy; Design: <a href="https://maranatha443.github.io">Maranatha Concepts.</a></p>
+				</footer>
+			</div>
+		</section>
+
+	</main>
+
+	<script>
+	(function () {
+		'use strict';
+
+		/* ---------- Adoption curve ---------- */
+		var canvas = document.getElementById('curve');
+		var ctx = canvas.getContext('2d');
+		var legend = document.getElementById('legend');
+		var note = document.getElementById('curve-note');
+		var buttons = Array.prototype.slice.call(legend.querySelectorAll('button'));
+
+		var COLORS = ['#1B4965', '#2A8C82', '#7DAA4F', '#E3A72F', '#D1603D'];
+		var INFO = [
+			['Innovators', '2.5%', 'The first to try something new, and willing to take the risk.'],
+			['Early adopters', '13.5%', 'Opinion leaders. Others watch them before deciding.'],
+			['Early majority', '34%', 'Adopt once the benefit has been clearly proven.'],
+			['Late majority', '34%', 'Adopt after most of their neighbours already have.'],
+			['Laggards', '16%', 'The last to change. They rely on tradition and what they know.']
+		];
+		var DEFAULT_NOTE = note.innerHTML;
+		var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		var BINS = 48;            // columns across z = -3 .. 3
+		var PEAK = 0.3989;        // normal pdf at 0
+		var W = 0, H = 0, dots = [], alpha = [1, 1, 1, 1, 1];
+		var active = -1, pinned = -1, startTime = null, rafId = null, introDone = reduce;
+		var DURATION = 950;
+
+		function seg(z) { return z < -2 ? 0 : z < -1 ? 1 : z < 0 ? 2 : z < 1 ? 3 : 4; }
+		function pdf(z) { return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); }
+
+		// deterministic pseudo-random so a resize keeps the same scatter
+		function rng(seed) {
+			return function () {
+				seed = (seed * 1664525 + 1013904223) % 4294967296;
+				return seed / 4294967296;
+			};
+		}
+
+		function build() {
+			var rect = canvas.getBoundingClientRect();
+			W = rect.width; H = rect.height;
+			if (!W || !H) return;
+			var dpr = Math.min(window.devicePixelRatio || 1, 2);
+			canvas.width = Math.round(W * dpr);
+			canvas.height = Math.round(H * dpr);
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+			var colW = W / BINS;
+			var d = colW * 0.82;
+			var step = d * 1.1;
+			var maxCount = Math.max(6, Math.floor((H - 6) / step));
+			var rand = rng(42);
+			dots = [];
+
+			for (var i = 0; i < BINS; i++) {
+				var z = -3 + (i + 0.5) * (6 / BINS);
+				var count = Math.round(pdf(z) / PEAK * maxCount + 0.25);
+				for (var k = 0; k < count; k++) {
+					var tx = (i + 0.5) * colW;
+					var ty = H - d / 2 - 2 - k * step;
+					dots.push({
+						seg: seg(z), r: d / 2, tx: tx, ty: ty,
+						sx: tx + (rand() - 0.5) * W * 0.2,
+						sy: -20 - rand() * H * 0.9,
+						delay: ((i / BINS) * 650) + rand() * 450
 					});
-				});
-			});
-
-			// One-Click Email Copy
-			const copyBtn = document.getElementById('copy-email-btn');
-			if (copyBtn) {
-				copyBtn.addEventListener('click', () => {
-					navigator.clipboard.writeText('maranatha443@gmail.com').then(() => {
-						const originalText = copyBtn.textContent;
-						copyBtn.textContent = 'Copied!';
-						setTimeout(() => {
-							copyBtn.textContent = originalText;
-						}, 2000);
-					});
-				});
+				}
 			}
-		</script>
+			draw(performance.now());
+		}
 
-	</body>
+		function ease(p) { return 1 - Math.pow(1 - p, 3); }
+
+		function draw(now) {
+			ctx.clearRect(0, 0, W, H);
+			var t = startTime === null ? 0 : now - startTime;
+			var moving = false;
+			for (var i = 0; i < dots.length; i++) {
+				var o = dots[i], x = o.tx, y = o.ty;
+				if (!introDone) {
+					var p = Math.min(Math.max((t - o.delay) / DURATION, 0), 1);
+					if (p < 1) moving = true;
+					var e = ease(p);
+					x = o.sx + (o.tx - o.sx) * e;
+					y = o.sy + (o.ty - o.sy) * e;
+				}
+				ctx.globalAlpha = alpha[o.seg];
+				ctx.fillStyle = COLORS[o.seg];
+				ctx.beginPath();
+				ctx.arc(x, y, o.r, 0, 6.2832);
+				ctx.fill();
+			}
+			ctx.globalAlpha = 1;
+			if (!introDone && !moving && startTime !== null) introDone = true;
+			return moving;
+		}
+
+		function loop(now) {
+			var moving = draw(now);
+			var fading = false;
+			for (var s = 0; s < 5; s++) {
+				var target = (active < 0 || active === s) ? 1 : 0.2;
+				var diff = target - alpha[s];
+				if (Math.abs(diff) > 0.01) { alpha[s] += diff * 0.22; fading = true; }
+				else alpha[s] = target;
+			}
+			rafId = (moving || fading || !introDone) ? requestAnimationFrame(loop) : null;
+		}
+		function kick() { if (rafId === null) rafId = requestAnimationFrame(loop); }
+
+		function setActive(i) {
+			active = i;
+			buttons.forEach(function (b, n) { b.classList.toggle('is-active', n === i); });
+			if (i < 0) {
+				note.innerHTML = DEFAULT_NOTE;
+			} else {
+				var inf = INFO[i];
+				note.innerHTML = '<span><b>' + inf[0] + '</b>, ' + inf[1] + ' of farmers. ' + inf[2] + '</span>';
+			}
+			if (reduce) { for (var s = 0; s < 5; s++) alpha[s] = (i < 0 || i === s) ? 1 : 0.2; draw(performance.now()); }
+			else kick();
+		}
+
+		function segFromPointer(ev) {
+			var rect = canvas.getBoundingClientRect();
+			var f = (ev.clientX - rect.left) / rect.width;
+			return seg(-3 + Math.min(Math.max(f, 0), 0.9999) * 6);
+		}
+
+		canvas.addEventListener('pointermove', function (ev) { if (pinned < 0) setActive(segFromPointer(ev)); });
+		canvas.addEventListener('pointerdown', function (ev) { if (pinned < 0) setActive(segFromPointer(ev)); });
+		canvas.addEventListener('pointerleave', function () { if (pinned < 0) setActive(-1); });
+
+		buttons.forEach(function (b, n) {
+			b.addEventListener('mouseenter', function () { if (pinned < 0) setActive(n); });
+			b.addEventListener('mouseleave', function () { if (pinned < 0) setActive(-1); });
+			b.addEventListener('focus', function () { if (pinned < 0) setActive(n); });
+			b.addEventListener('blur', function () { if (pinned < 0) setActive(-1); });
+			b.addEventListener('click', function () {
+				pinned = (pinned === n) ? -1 : n;
+				buttons.forEach(function (x, m) { x.setAttribute('aria-pressed', m === pinned ? 'true' : 'false'); });
+				setActive(pinned);
+			});
+		});
+
+		var resizeTimer;
+		window.addEventListener('resize', function () {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(build, 80);
+		});
+
+		function start() {
+			build();
+			if (!reduce) { startTime = performance.now(); kick(); }
+		}
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+
+		/* ---------- Project filters ---------- */
+		var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
+		var items = Array.prototype.slice.call(document.querySelectorAll('#projects .project'));
+		var status = document.getElementById('status');
+		var LABELS = { all: 'all', research: 'research', udacity: 'Udacity coursework', practice: 'personal and practice' };
+
+		filterBtns.forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var f = btn.getAttribute('data-filter');
+				var shown = 0;
+				filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+				items.forEach(function (li) {
+					var show = (f === 'all' || li.getAttribute('data-group') === f);
+					li.hidden = !show;
+					if (show) shown++;
+				});
+				status.textContent = f === 'all'
+					? 'Showing all ' + shown + ' projects'
+					: 'Showing ' + shown + ' of ' + items.length + ' projects: ' + LABELS[f];
+			});
+		});
+
+		/* ---------- Current section in nav ---------- */
+		var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+		var map = {};
+		links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+		if ('IntersectionObserver' in window) {
+			var io = new IntersectionObserver(function (entries) {
+				entries.forEach(function (en) {
+					if (en.isIntersecting && map[en.target.id]) {
+						links.forEach(function (a) { a.removeAttribute('aria-current'); });
+						map[en.target.id].setAttribute('aria-current', 'true');
+					}
+				});
+			}, { rootMargin: '-45% 0px -50% 0px' });
+			['intro', 'experience', 'work', 'contact'].forEach(function (id) {
+				var el = document.getElementById(id);
+				if (el) io.observe(el);
+			});
+		}
+	})();
+	</script>
+</body>
 </html>
